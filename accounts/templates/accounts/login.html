@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditrack-Login</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, Helvetica, sans-serif;
+            background:linear-gradient(135deg, #667eea, #764ba2);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+        }
+
+        .login-container{
+            background:white;
+            padding: 35px;
+            width:350px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+            color:#5b4b9a;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border-radius:7px;
+            box-sizing:border-box;
+            border:1px solid #ccc;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#6750a4;
+            color:white;
+            border:none;
+            border-radius:7px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background: #503b8a;
+        }
+
+        p{
+            text-align:center;
+        }
+
+        a{
+            color:#6750a4;
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>MediTrack</h2>
+        <p>Login to Your Account</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <input type="password" name="password" placeholder="Enter password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account?<a href="{% url 'register' %}">Register</a></p>
+    </div>
+</body>
+</html>
